@@ -1,4 +1,10 @@
-export TOKEN="$1"
+#!/bin/bash
+set -a
+source ./.env
+set +a
+export TOKEN=$(cat ~/var/dbstack/postgrest.jwt.token | grep access_token | cut -f 4 -d '"')
 
-curl  https://dbstack1.axcallai.com:6080/db/sample07/books -X POST \
-     -H "Authorization: Bearer $TOKEN"   
+POSTGRES_DB=${$1:sample07}
+URL=https://${DOMAIN_NAME}:${CADDY_PORT}
+curl  ${URL}/db/$POSTGRES_DB/books -H "Authorization: Bearer $TOKEN"   
+

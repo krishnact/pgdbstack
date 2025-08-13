@@ -60,6 +60,8 @@ POSTGRES_DB=sample07
 
 # Create .env file
 cat > ./.env <<EOL
+# Domain name
+DOMAIN_NAME=${DOMAIN_NAME}
 # Postgres Configuration
 POSTGRES_USER=postgres
 POSTGRES_PASSWORD=$RAND1
@@ -177,7 +179,8 @@ services:
       dockerfile: Dockerfile.python
     container_name: python-jwt-server
     environment:
-      - JWT_SECRET=\${JWT_SECRET_KEY}
+      JWT_SECRET_KEY: \${JWT_SECRET_KEY}
+      AUTHSERVER_SECRET: \${AUTHSERVER_SECRET}
     ports:
       - "5000:5000"
     networks:
