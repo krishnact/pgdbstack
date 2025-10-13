@@ -1,8 +1,10 @@
 # pgdbstack
 
-##How to add new database?
-###Create a database (lets say 'appdb') and give rights to 
-How to create user for Postgrest and give it right to all tables/schemas/functions?
+## How to add new database?
+
+### Create a database (lets say 'appdb') and give rights to 
+
+#### How to create user for Postgrest and give it right to all tables/schemas/functions?
 ```sql
 CREATE DATABASE appdb;
 COMMENT ON DATABASE appdb IS 'appdb Database';
@@ -95,5 +97,18 @@ You should see output like shown below:
  {"id":2,"done":false,"task":"pat self on back","due":null}]
 ``` 
 
-
+### How to create a new user?
+```sql
+CREATE ROLE appuser1 WITH
+	LOGIN
+	NOSUPERUSER
+	NOCREATEDB
+	NOCREATEROLE
+	INHERIT
+	REPLICATION
+	BYPASSRLS
+	CONNECTION LIMIT -1
+	PASSWORD 'xxxxxx';
+COMMENT ON ROLE appuser IS 'User1 for App';
+```
 
